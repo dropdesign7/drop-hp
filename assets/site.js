@@ -208,3 +208,26 @@ const compare = (() => {
   if (document.fonts) document.fonts.ready.then(layout);
   addEventListener('load', layout);
 })();
+
+// SKILLS の4グループ：スマホでは閉じて見出しだけ並べる。PC では常に開いておく（2026-11-26）
+(() => {
+  const accs = document.querySelectorAll('.skills__acc');
+  if (!accs.length) return;
+  const sp = window.matchMedia('(max-width:599px)');
+  const sync = () => accs.forEach((d) => { d.open = !sp.matches; });
+  sync();
+  sp.addEventListener('change', sync);
+  // PC では見出しを押しても閉じないようにする
+  accs.forEach((d) => d.querySelector('summary').addEventListener('click', (e) => { if (!sp.matches) e.preventDefault(); }));
+})();
+
+/* サンプルのPC枠・スマホ枠：画面に入っているあいだだけ、中のLPをスクロールさせる */
+(function () {
+  var mats = document.querySelectorAll('.mat--dev');
+  if (!mats.length || !('IntersectionObserver' in window)) return;
+  if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) { e.target.classList.toggle('is-on', e.isIntersecting); });
+  }, { threshold: 0.3 });
+  mats.forEach(function (m) { io.observe(m); });
+})();

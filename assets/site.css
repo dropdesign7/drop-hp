@@ -491,3 +491,47 @@ ul,ol,dl,dd{margin:0;padding:0;list-style:none}
 .skills__icon{flex:none;width:32px;height:auto;color:var(--c-main-deep);transform:translateY(.1em)}   /* 見出しの文字の前に置く（2026-11-24 番号の代わり）。絵の下端＝枠の下端にしてあるので、文字のベースラインにそろう。和文の字づらの底は欧文のベースラインより少し下なので、.1em 下げて目でそろえる */
 /* アイコンの背の高さがちがうと、列ごとに見出しの高さがずれる。いちばん背の高いドア（36）に合わせて、上に余白を足す（幅32px＝0.8倍） */
 #sk-2 .skills__icon{margin-top:2.8px} #sk-3 .skills__icon{margin-top:1.2px} #sk-4 .skills__icon{margin-top:7.2px}
+
+/* スマホで SKILLS を短くする（2026-11-26 Clarity：スマホは SKILLS の中で 65%→37% まで離脱。長さの6割は SAMPLE の縦10枚だった） */
+.sp-only{display:none}
+.skills__acc > summary{list-style:none;cursor:default}
+.skills__acc > summary::-webkit-details-marker{display:none}
+@media (max-width:599px){
+  .sp-only{display:block}
+  .swipe-hint{margin-top:4px;font-size:13px;color:var(--c-muted)}
+  /* 見出しだけ並べて、押すと開く */
+  .skills{gap:0}
+  .skills__group{padding-top:0}
+  .skills__group + .skills__group{border-top-width:1px;border-top-color:var(--c-hairline)}
+  .skills__acc > summary{cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0;-webkit-tap-highlight-color:transparent}
+  .skills__acc > summary::after{content:"";flex:none;width:9px;height:9px;margin-right:6px;border-right:2px solid var(--c-main-deep);border-bottom:2px solid var(--c-main-deep);transform:translateY(-3px) rotate(45deg);transition:transform .2s}
+  .skills__acc[open] > summary::after{transform:translateY(2px) rotate(-135deg)}
+  .skills__acc ul{margin-top:0;padding-bottom:12px}
+  .skills__acc li:last-child{border-bottom:0}
+  /* サンプルは横にすべらせる1列（次のカードが少しのぞく） */
+  #skills .tiles.samples{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;margin-inline:calc(var(--gutter) * -1);padding-inline:var(--gutter);scroll-padding-inline:var(--gutter);scrollbar-width:none}
+  #skills .tiles.samples::-webkit-scrollbar{display:none}
+  #skills .tiles.samples .tile{flex:0 0 78%;scroll-snap-align:start}
+}
+@media (prefers-reduced-motion:reduce){ .skills__acc > summary::after{transition:none} }
+
+/* ---------- サンプル：PC枠とスマホ枠で、LPがゆっくりスクロールする（2026-12-01） ----------
+   中の画像は build_works.py が作る縦1本の画像（assets/works/m/）。見えているあいだだけ動く */
+.mat--dev{position:relative;display:block;padding:0;overflow:hidden}
+.dev-pc{position:absolute;left:7%;top:13%;width:70%;aspect-ratio:16/10;background:var(--dev-bg,#fff);border-radius:6px;box-shadow:0 18px 40px -18px rgba(27,27,27,.28);display:flex;flex-direction:column;overflow:hidden}
+.dev-pc__bar{flex:none;height:7%;background:#faf9f6;display:flex;align-items:center;padding-left:2.4%;gap:1.4%}
+.dev-pc__bar::before{content:"";width:6.5%;height:34%;background:radial-gradient(circle closest-side,#d9d6d0 72%,transparent 80%) 0 0/33.333% 100% repeat-x}
+.dev-pc .dev-screen{flex:1;width:36%;margin-inline:auto;box-shadow:0 0 24px rgba(27,27,27,.08)}
+.dev--wide .dev-pc .dev-screen{width:100%;box-shadow:none}
+.dev-sp{position:absolute;right:8%;bottom:9%;width:21%;aspect-ratio:9/19;background:#1b1b1b;border-radius:16% / 7.6%;padding:3.2%;box-shadow:0 18px 36px -14px rgba(27,27,27,.4)}
+.dev-sp .dev-screen{height:100%;border-radius:12% / 5.6%}
+.dev-screen{position:relative;overflow:hidden;background:#fff}
+.mat--dev .dev-screen img{position:absolute;left:0;top:0;width:100%;height:auto;max-width:none;max-height:none;transition:none;
+  animation:dev-scroll var(--dev-dur,30s) ease-in-out infinite alternate paused}
+.mat--dev .dev-sp img{animation-delay:-3s}
+.mat--dev.is-on .dev-screen img{animation-play-state:running}
+@keyframes dev-scroll{0%,6%{top:0;transform:translateY(0)}94%,100%{top:100%;transform:translateY(-100%)}}
+.tile__link:hover .mat--dev .dev-pc,.tile__link:hover .mat--dev .dev-sp{translate:0 -4px}
+.dev-pc,.dev-sp{transition:translate .5s var(--ease)}
+@media (min-width:1100px){ #skills .tiles.samples{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px} }
+@media (prefers-reduced-motion:reduce){ .mat--dev .dev-screen img{animation:none} .dev-pc,.dev-sp{transition:none} }
