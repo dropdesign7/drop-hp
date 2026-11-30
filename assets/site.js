@@ -221,11 +221,12 @@ const compare = (() => {
   accs.forEach((d) => d.querySelector('summary').addEventListener('click', (e) => { if (!sp.matches) e.preventDefault(); }));
 })();
 
-/* サンプルのPC枠・スマホ枠：画面に入っているあいだだけ、中のLPをスクロールさせる */
+/* サンプルのPC枠・スマホ枠：指で触る端末では、画面に入っているあいだだけ中のLPをスクロールさせる */
 (function () {
   var mats = document.querySelectorAll('.mat--dev');
   if (!mats.length || !('IntersectionObserver' in window)) return;
   if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  if (matchMedia('(hover:hover) and (pointer:fine)').matches) return;   // マウスのある端末は CSS の :hover で動かす
   var io = new IntersectionObserver(function (es) {
     es.forEach(function (e) { e.target.classList.toggle('is-on', e.isIntersecting); });
   }, { threshold: 0.3 });
