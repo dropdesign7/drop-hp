@@ -62,15 +62,30 @@
   </div>
   <div class="wrap g page-body">
     <div class="g-full shots">
+<style>
+.lpg{position:relative;display:block;max-width:420px;margin-inline:auto;overflow:hidden;line-height:0}
+.lpg img{margin:0!important}
+.lpg i{position:absolute;pointer-events:none;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(255,190,130,.55),rgba(242,150,85,.38) 50%,rgba(242,140,70,.14) 78%,rgba(242,140,70,0) 100%);
+  mix-blend-mode:screen;mix-blend-mode:plus-lighter;filter:blur(14px);opacity:.2;animation:lpg-breathe 5.5s ease-in-out infinite}
+.lpg .g-screen{border-radius:30%;animation-name:lpg-projector;animation-duration:6s}
+.lpg .g-marquee{border-radius:45%;animation-name:lpg-flicker;animation-duration:4.2s}
+.lpg .g-door{animation-delay:-1.8s}.lpg .g-street{animation-delay:-3s}.lpg .g-poster{border-radius:30%;animation-delay:-2.4s}
+.lpg .g-floor{border-radius:0;background:radial-gradient(ellipse at 50% 40%,rgba(255,200,150,.6),rgba(242,154,92,0) 70%);animation-duration:7s}
+@keyframes lpg-breathe{0%,100%{opacity:.1;transform:scale(1.4)}50%{opacity:1;transform:scale(1.9)}}
+@keyframes lpg-projector{0%,100%{opacity:.15;transform:scale(1.5)}45%{opacity:1;transform:scale(1.95)}52%{opacity:.75;transform:scale(1.9)}58%{opacity:1;transform:scale(1.95)}}
+@keyframes lpg-flicker{0%,100%{opacity:.3;transform:scale(1.3)}18%{opacity:.9;transform:scale(1.45)}22%{opacity:.55}26%{opacity:1;transform:scale(1.5)}60%{opacity:.45}80%{opacity:.95;transform:scale(1.45)}}
+@media (prefers-reduced-motion:reduce){.lpg i{animation:none}}
+</style>
       <div class="mat mat--free mat--lp">
-              <img src="assets/works/d/hoshiakari-01.webp" width="914" height="1600" alt="ほしあかり座 LP｜仕事帰りに寄れる小さな映画館（1枚目）">
-              <img src="assets/works/d/hoshiakari-02.webp" width="914" height="1600" alt="ほしあかり座 LP｜仕事帰りに寄れる小さな映画館（2枚目）" loading="lazy">
-              <img src="assets/works/d/hoshiakari-03.webp" width="914" height="1600" alt="ほしあかり座 LP｜仕事帰りに寄れる小さな映画館（3枚目）" loading="lazy">
+              <span class="lpg"><img src="assets/works/d/hoshiakari-01.webp" width="914" height="1600" alt="ほしあかり座 LP｜仕事帰りに寄れる小さな映画館（1枚目）"><i class="g-marquee" style="left:47.5%;top:63.3%;width:24.5%;height:5.8%" aria-hidden="true"></i><i class="g-door" style="left:55.5%;top:68.2%;width:7.5%;height:6.6%" aria-hidden="true"></i><i class="g-street" style="left:40%;top:74%;width:32%;height:8%" aria-hidden="true"></i></span>
+              <span class="lpg"><img src="assets/works/d/hoshiakari-02.webp" width="914" height="1600" alt="ほしあかり座 LP｜仕事帰りに寄れる小さな映画館（2枚目）" loading="lazy"><i class="g-poster" style="left:77%;top:29.5%;width:12%;height:12.5%" aria-hidden="true"></i><i class="g-screen" style="left:59%;top:52.5%;width:33%;height:9.5%" aria-hidden="true"></i><i class="g-door" style="left:56%;top:76.5%;width:17%;height:11.5%" aria-hidden="true"></i></span>
+              <span class="lpg"><img src="assets/works/d/hoshiakari-03.webp" width="914" height="1600" alt="ほしあかり座 LP｜仕事帰りに寄れる小さな映画館（3枚目）" loading="lazy"><i class="g-screen" style="left:45.5%;top:37%;width:24.5%;height:9.5%" aria-hidden="true"></i><i class="g-marquee" style="left:8%;top:27.5%;width:76%;height:4.5%" aria-hidden="true"></i><i class="g-door" style="left:6%;top:52%;width:11%;height:10.5%" aria-hidden="true"></i></span>
               <img src="assets/works/d/hoshiakari-04.webp" width="914" height="1600" alt="ほしあかり座 LP｜仕事帰りに寄れる小さな映画館（4枚目）" loading="lazy">
               <img src="assets/works/d/hoshiakari-05.webp" width="914" height="1600" alt="ほしあかり座 LP｜仕事帰りに寄れる小さな映画館（5枚目）" loading="lazy">
-              <img src="assets/works/d/hoshiakari-06.webp" width="1024" height="1000" alt="ほしあかり座 LP｜仕事帰りに寄れる小さな映画館（6枚目）" loading="lazy">
+              <span class="lpg"><img src="assets/works/d/hoshiakari-06.webp" width="1024" height="1000" alt="ほしあかり座 LP｜仕事帰りに寄れる小さな映画館（6枚目）" loading="lazy"><i class="g-door" style="left:35%;top:60%;width:30%;height:25%" aria-hidden="true"></i></span>
               <img src="assets/works/d/hoshiakari-07.webp" width="914" height="1600" alt="ほしあかり座 LP｜仕事帰りに寄れる小さな映画館（7枚目）" loading="lazy">
-              <img src="assets/works/d/hoshiakari-08.webp" width="914" height="1600" alt="ほしあかり座 LP｜仕事帰りに寄れる小さな映画館（8枚目）" loading="lazy">
+              <span class="lpg"><img src="assets/works/d/hoshiakari-08.webp" width="914" height="1600" alt="ほしあかり座 LP｜仕事帰りに寄れる小さな映画館（8枚目）" loading="lazy"><i class="g-floor" style="left:0%;top:60%;width:100%;height:11%" aria-hidden="true"></i></span>
       </div>
     </div>
     <div class="g-main ask">
