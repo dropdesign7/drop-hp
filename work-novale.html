@@ -61,8 +61,17 @@
   </div>
   <div class="wrap g page-body">
     <div class="g-full shots">
+<style>
+.nvx{position:relative;display:block;max-width:420px;margin-inline:auto;overflow:hidden;line-height:0}
+.nvx img{margin:0!important}
+.nvx .fv-shader{position:absolute;left:0;top:7%;width:100%;height:72%;mix-blend-mode:screen;pointer-events:none;opacity:0;transition:opacity 1.6s ease .4s;
+  -webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 10%,#000 88%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 10%,#000 88%,transparent 100%)}
+.nvx .fv-shader.on{opacity:.6}
+.nvx .fv-shader canvas{display:block;width:100%;height:100%}
+.nvx .fv-phone{position:absolute;inset:0;background:url(assets/works/d/novale-01.webp) center/100% 100% no-repeat;pointer-events:none;clip-path:inset(39.4% 23.6% 26.1% 47.2% round 3.6% / 2.1%)}
+</style>
       <div class="mat mat--free mat--lp">
-              <img src="assets/works/d/novale-01.webp" width="914" height="1600" alt="NOVALE WEB LP｜名古屋の、表示の速いホームページ制作会社（1枚目）">
+              <span class="nvx"><img src="assets/works/d/novale-01.webp" width="914" height="1600" alt="NOVALE WEB LP｜名古屋の、表示の速いホームページ制作会社（1枚目）"><span class="fv-shader" aria-hidden="true"></span><span class="fv-phone" aria-hidden="true"></span></span>
               <img src="assets/works/d/novale-02.webp" width="914" height="1600" alt="NOVALE WEB LP｜名古屋の、表示の速いホームページ制作会社（2枚目）" loading="lazy">
               <img src="assets/works/d/novale-03.webp" width="914" height="1600" alt="NOVALE WEB LP｜名古屋の、表示の速いホームページ制作会社（3枚目）" loading="lazy">
               <img src="assets/works/d/novale-04.webp" width="914" height="1600" alt="NOVALE WEB LP｜名古屋の、表示の速いホームページ制作会社（4枚目）" loading="lazy">
@@ -71,6 +80,7 @@
               <img src="assets/works/d/novale-07.webp" width="914" height="1600" alt="NOVALE WEB LP｜名古屋の、表示の速いホームページ制作会社（7枚目）" loading="lazy">
               <img src="assets/works/d/novale-08.webp" width="914" height="1600" alt="NOVALE WEB LP｜名古屋の、表示の速いホームページ制作会社（8枚目）" loading="lazy">
       </div>
+<script src="assets/works/fx/novale-fx.js" defer></script>
     </div>
     <div class="g-main ask">
       <p class="ask__lead"><span class="nb">「うちだったら、どうだろう？」</span><span class="nb">と思ったら。</span></p>
