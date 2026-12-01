@@ -203,19 +203,21 @@
 @media (hover:hover) and (pointer:fine){.tile__link:hover .mat--dev .dev-screen .lps{animation-play-state:running}}
 @media not ((hover:hover) and (pointer:fine)){.mat--dev.is-on .dev-screen .lps{animation-play-state:running}}
 .lps i{position:absolute;pointer-events:none;border-radius:50%;
-  background:radial-gradient(closest-side,rgba(255,190,130,.55),rgba(242,150,85,.38) 50%,rgba(242,140,70,.14) 78%,rgba(242,140,70,0) 100%);
-  mix-blend-mode:screen;mix-blend-mode:plus-lighter;filter:blur(4px);opacity:.2;animation:lps-breathe 5.5s ease-in-out infinite}
+  background:radial-gradient(closest-side,rgba(255,215,170,.95),rgba(247,165,100,.7) 45%,rgba(242,140,70,.25) 75%,rgba(242,140,70,0) 100%);
+  mix-blend-mode:screen;mix-blend-mode:plus-lighter;filter:blur(2.5px);opacity:0;animation:lps-breathe 4s ease-in-out infinite}
 .lps .g-screen{border-radius:30%;animation-name:lps-projector;animation-duration:6s}
-.lps .g-marquee{border-radius:45%;animation-name:lps-flicker;animation-duration:4.2s}
+.lps .g-marquee{border-radius:45%;animation-name:lps-flicker;animation-duration:3.2s}
 .lps .g-door{animation-delay:-1.8s}.lps .g-street{animation-delay:-3s}.lps .g-poster{border-radius:30%;animation-delay:-2.4s}
 .lps .g-floor{border-radius:0;background:radial-gradient(ellipse at 50% 40%,rgba(255,200,150,.6),rgba(242,154,92,0) 70%);animation-duration:7s}
 .lps .g-meteor{height:1px!important;border-radius:1px;mix-blend-mode:normal;filter:drop-shadow(0 0 2px rgba(247,185,138,.9));opacity:0;
   background:linear-gradient(90deg,rgba(242,236,226,0),rgba(242,236,226,.4) 60%,#fff 96%,rgba(255,255,255,0));
   transform-origin:0 50%;transform:rotate(150deg) translateX(0);animation:lps-meteor 13s linear infinite}
 .lps .m1{animation-delay:1.5s}.lps .m2{animation-delay:6.2s;animation-duration:15s}.lps .m3{animation-delay:10.4s;animation-duration:17s}
-@keyframes lps-breathe{0%,100%{opacity:.1;transform:scale(1.4)}50%{opacity:1;transform:scale(1.9)}}
-@keyframes lps-projector{0%,100%{opacity:.15;transform:scale(1.5)}45%{opacity:1;transform:scale(1.95)}52%{opacity:.75;transform:scale(1.9)}58%{opacity:1;transform:scale(1.95)}}
-@keyframes lps-flicker{0%,100%{opacity:.3;transform:scale(1.3)}18%{opacity:.9;transform:scale(1.45)}22%{opacity:.55}26%{opacity:1;transform:scale(1.5)}60%{opacity:.45}80%{opacity:.95;transform:scale(1.45)}}
+@keyframes lps-breathe{0%,100%{opacity:0;transform:scale(1.6)}50%{opacity:1;transform:scale(2.6)}}
+.lps .g-street{animation-name:lps-soft}
+@keyframes lps-soft{0%,100%{opacity:0;transform:scale(1.3)}50%{opacity:.55;transform:scale(1.8)}}
+@keyframes lps-projector{0%,100%{opacity:0;transform:scale(1.6)}45%{opacity:1;transform:scale(2.4)}52%{opacity:.6;transform:scale(2.3)}58%{opacity:1;transform:scale(2.4)}}
+@keyframes lps-flicker{0%,100%{opacity:0;transform:scale(1.5)}18%{opacity:1;transform:scale(2.1)}22%{opacity:.25}26%{opacity:1;transform:scale(2.2)}60%{opacity:.1}80%{opacity:1;transform:scale(2.1)}}
 @keyframes lps-meteor{0%{opacity:0;transform:rotate(150deg) translateX(0)}1%{opacity:1}7%{opacity:.9}9%{opacity:0;transform:rotate(150deg) translateX(260%)}100%{opacity:0;transform:rotate(150deg) translateX(260%)}}
 @media (prefers-reduced-motion:reduce){.mat--dev .dev-screen .lps,.lps i{animation:none}.lps .g-meteor{display:none}}
 </style>
