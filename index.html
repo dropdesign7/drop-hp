@@ -197,6 +197,28 @@
       <p class="body"><span class="nb">架空のお店や好きな題材で、</span><span class="nb">LP・HP をつくったサンプルです。</span><br><span class="nb">押すと、ページ全体を見られます。</span><span class="sp-only swipe-hint">横にすべらせると、ほかのサンプルも見られます。</span></p>
     </div>
     <div class="g-full tiles samples"><!-- samples -->
+<style>
+.mat--dev .dev-screen .lps{position:absolute;left:0;top:0;width:100%;line-height:0;animation:dev-scroll var(--dev-dur,50s) linear infinite alternate paused}
+.mat--dev .dev-screen .lps img{position:static;display:block;width:100%;height:auto;animation:none}
+@media (hover:hover) and (pointer:fine){.tile__link:hover .mat--dev .dev-screen .lps{animation-play-state:running}}
+@media not ((hover:hover) and (pointer:fine)){.mat--dev.is-on .dev-screen .lps{animation-play-state:running}}
+.lps i{position:absolute;pointer-events:none;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(255,190,130,.55),rgba(242,150,85,.38) 50%,rgba(242,140,70,.14) 78%,rgba(242,140,70,0) 100%);
+  mix-blend-mode:screen;mix-blend-mode:plus-lighter;filter:blur(4px);opacity:.2;animation:lps-breathe 5.5s ease-in-out infinite}
+.lps .g-screen{border-radius:30%;animation-name:lps-projector;animation-duration:6s}
+.lps .g-marquee{border-radius:45%;animation-name:lps-flicker;animation-duration:4.2s}
+.lps .g-door{animation-delay:-1.8s}.lps .g-street{animation-delay:-3s}.lps .g-poster{border-radius:30%;animation-delay:-2.4s}
+.lps .g-floor{border-radius:0;background:radial-gradient(ellipse at 50% 40%,rgba(255,200,150,.6),rgba(242,154,92,0) 70%);animation-duration:7s}
+.lps .g-meteor{height:1px!important;border-radius:1px;mix-blend-mode:normal;filter:drop-shadow(0 0 2px rgba(247,185,138,.9));opacity:0;
+  background:linear-gradient(90deg,rgba(242,236,226,0),rgba(242,236,226,.4) 60%,#fff 96%,rgba(255,255,255,0));
+  transform-origin:0 50%;transform:rotate(150deg) translateX(0);animation:lps-meteor 13s linear infinite}
+.lps .m1{animation-delay:1.5s}.lps .m2{animation-delay:6.2s;animation-duration:15s}.lps .m3{animation-delay:10.4s;animation-duration:17s}
+@keyframes lps-breathe{0%,100%{opacity:.1;transform:scale(1.4)}50%{opacity:1;transform:scale(1.9)}}
+@keyframes lps-projector{0%,100%{opacity:.15;transform:scale(1.5)}45%{opacity:1;transform:scale(1.95)}52%{opacity:.75;transform:scale(1.9)}58%{opacity:1;transform:scale(1.95)}}
+@keyframes lps-flicker{0%,100%{opacity:.3;transform:scale(1.3)}18%{opacity:.9;transform:scale(1.45)}22%{opacity:.55}26%{opacity:1;transform:scale(1.5)}60%{opacity:.45}80%{opacity:.95;transform:scale(1.45)}}
+@keyframes lps-meteor{0%{opacity:0;transform:rotate(150deg) translateX(0)}1%{opacity:1}7%{opacity:.9}9%{opacity:0;transform:rotate(150deg) translateX(260%)}100%{opacity:0;transform:rotate(150deg) translateX(260%)}}
+@media (prefers-reduced-motion:reduce){.mat--dev .dev-screen .lps,.lps i{animation:none}.lps .g-meteor{display:none}}
+</style>
       <figure class="tile">
         <a class="tile__link" href="work-auberge.html" aria-label="AUBERGE AONOMA LP｜海を見渡す大人のプチホテル">
           <div class="mat mat--dev" style="--dev-bg:#b4b9cb">
@@ -245,8 +267,8 @@
       <figure class="tile">
         <a class="tile__link" href="work-hoshiakari.html" aria-label="ほしあかり座 LP｜仕事帰りに寄れる小さな映画館">
           <div class="mat mat--dev" style="--dev-bg:#949bab">
-            <div class="dev-pc" aria-hidden="true"><span class="dev-pc__bar"></span><div class="dev-screen"><img src="assets/works/m/hoshiakari.webp" width="360" height="4762" alt="" loading="lazy" decoding="async"></div></div>
-            <div class="dev-sp" aria-hidden="true"><div class="dev-screen"><img src="assets/works/m/hoshiakari.webp" width="360" height="4762" alt="" loading="lazy" decoding="async"></div></div>
+            <div class="dev-pc" aria-hidden="true"><span class="dev-pc__bar"></span><div class="dev-screen"><div class="lps"><img src="assets/works/m/hoshiakari.webp" width="360" height="4762" alt="" loading="lazy" decoding="async"><i class="g-marquee" style="left:47.5%;top:8.377%;width:24.5%;height:0.768%"></i><i class="g-door" style="left:55.5%;top:9.026%;width:7.5%;height:0.873%"></i><i class="g-street" style="left:40%;top:9.793%;width:32%;height:1.059%"></i><i class="g-meteor m1" style="left:58%;top:2.250%;width:16%;height:0.000%"></i><i class="g-meteor m2" style="left:46%;top:3.044%;width:12%;height:0.000%"></i><i class="g-meteor m3" style="left:66%;top:3.705%;width:14%;height:0.000%"></i><i class="g-poster" style="left:77%;top:17.138%;width:12%;height:1.654%"></i><i class="g-screen" style="left:59%;top:20.182%;width:33%;height:1.257%"></i><i class="g-door" style="left:56%;top:23.358%;width:17%;height:1.522%"></i><i class="g-screen" style="left:45.5%;top:31.364%;width:24.5%;height:1.257%"></i><i class="g-marquee" style="left:8%;top:30.107%;width:76%;height:0.596%"></i><i class="g-door" style="left:6%;top:33.349%;width:11%;height:1.390%"></i><i class="g-door" style="left:35%;top:70.599%;width:30%;height:1.846%"></i><i class="g-floor" style="left:0%;top:94.726%;width:100%;height:1.456%"></i></div></div></div>
+            <div class="dev-sp" aria-hidden="true"><div class="dev-screen"><div class="lps"><img src="assets/works/m/hoshiakari.webp" width="360" height="4762" alt="" loading="lazy" decoding="async"><i class="g-marquee" style="left:47.5%;top:8.377%;width:24.5%;height:0.768%"></i><i class="g-door" style="left:55.5%;top:9.026%;width:7.5%;height:0.873%"></i><i class="g-street" style="left:40%;top:9.793%;width:32%;height:1.059%"></i><i class="g-meteor m1" style="left:58%;top:2.250%;width:16%;height:0.000%"></i><i class="g-meteor m2" style="left:46%;top:3.044%;width:12%;height:0.000%"></i><i class="g-meteor m3" style="left:66%;top:3.705%;width:14%;height:0.000%"></i><i class="g-poster" style="left:77%;top:17.138%;width:12%;height:1.654%"></i><i class="g-screen" style="left:59%;top:20.182%;width:33%;height:1.257%"></i><i class="g-door" style="left:56%;top:23.358%;width:17%;height:1.522%"></i><i class="g-screen" style="left:45.5%;top:31.364%;width:24.5%;height:1.257%"></i><i class="g-marquee" style="left:8%;top:30.107%;width:76%;height:0.596%"></i><i class="g-door" style="left:6%;top:33.349%;width:11%;height:1.390%"></i><i class="g-door" style="left:35%;top:70.599%;width:30%;height:1.846%"></i><i class="g-floor" style="left:0%;top:94.726%;width:100%;height:1.456%"></i></div></div></div>
           </div>
           <figcaption><b>ほしあかり座</b><span>LP｜仕事帰りに寄れる小さな映画館</span><span class="tile__note">※架空のお店を想定したサンプルです</span></figcaption>
         </a>
