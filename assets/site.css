@@ -223,6 +223,9 @@ ul,ol,dl,dd{margin:0;padding:0;list-style:none}
 .ask__body{margin-top:6px;font-size:14px;line-height:1.9}
 .ask .btn{margin-top:16px;white-space:nowrap}
 @media (max-width:479px){ .ask{padding:20px 18px} .ask .btn{padding-inline:24px} }
+/* LINEの友だち追加ボタン（2026-12-12）。スマホで文字が1字だけ折り返さないように */
+.cta .btn[data-line-link]{white-space:nowrap}
+@media (max-width:479px){ .cta .btn[data-line-link]{padding-inline:22px;font-size:17px} }
 .page-body .ask{margin-top:0}
 .sub-wrap{--s:1;width:100%;contain:inline-size;max-width:482px;height:calc(392px * var(--s));overflow:hidden;border:1px solid var(--c-hairline);border-radius:4px;background:var(--c-card)}
 .sub-embed{display:block;width:480px;height:390px;border:0;transform:scale(var(--s));transform-origin:0 0}
@@ -539,3 +542,24 @@ ul,ol,dl,dd{margin:0;padding:0;list-style:none}
 .dev-pc,.dev-sp{transition:translate .5s var(--ease)}
 @media (min-width:1100px){ #skills .tiles.samples{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:40px} }
 @media (prefers-reduced-motion:reduce){ .mat--dev .dev-screen img{animation:none} .dev-pc,.dev-sp{transition:none} }
+
+/* ---------- スマホのサンプル：横に並んでいると分かる案内（2026-12-13 コウノさん指定） ----------
+   「何本目 / 全部で何本」＋進み具合の線＋左右の矢印。PC では出さない */
+.samples-nav{display:none}
+@media (max-width:599px){
+  .samples-nav:not([hidden]){display:grid;grid-template-columns:auto 1fr auto auto;align-items:center;column-gap:12px;row-gap:6px;margin-top:-4px;margin-bottom:64px}
+  #skills .tiles.samples:has(+ .samples-nav:not([hidden])){margin-bottom:0}   /* 下の余白は案内のほうへ移す（カードと案内をくっつける） */
+  .samples-nav__count{margin:0;font-size:13px;letter-spacing:.04em;color:var(--c-muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .samples-nav__cur{font-size:18px;font-weight:700;color:var(--c-main-deep)}
+  .samples-nav__sep{margin-inline:4px}
+  .samples-nav__bar{position:relative;height:2px;background:var(--c-hairline);border-radius:2px;overflow:hidden}
+  .samples-nav__bar i{position:absolute;inset:0 auto 0 0;width:var(--w,10%);translate:var(--x,0) 0;background:var(--c-main-deep);border-radius:2px;transition:translate .25s var(--ease)}
+  .samples-nav__btn{width:44px;height:44px;display:grid;place-items:center;padding:0;border:1px solid var(--c-hairline);border-radius:50%;background:var(--c-sub);color:var(--c-main-deep);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:opacity .2s}
+  .samples-nav__btn:disabled{opacity:.3;cursor:default}
+  .samples-nav__btn:not(:disabled):active{background:var(--c-sub2)}
+  .samples-nav__hint{grid-column:1 / -1;margin:0;font-size:12px;color:var(--c-muted)}
+  /* 右端を少しぼかして「まだ続く」感じを出す */
+  #skills .tiles.samples{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 28px),transparent)}
+  #skills .tiles.samples.is-end{-webkit-mask-image:none;mask-image:none}
+}
+@media (prefers-reduced-motion:reduce){ .samples-nav__bar i{transition:none} }

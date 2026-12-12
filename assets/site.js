@@ -232,3 +232,60 @@ const compare = (() => {
   }, { threshold: 0.3 });
   mats.forEach(function (m) { io.observe(m); });
 })();
+
+/* スマホのサンプル：何本目か・進み具合・矢印。最初に画面へ入ったとき、少しだけ横にずらして「横に動く」と見せる（2026-12-13） */
+(function () {
+  var row = document.querySelector('#skills .tiles.samples');
+  var nav = document.querySelector('.samples-nav');
+  if (!row || !nav) return;
+  var tiles = row.querySelectorAll('.tile');
+  var n = tiles.length;
+  if (n < 2) return;
+  var sp = matchMedia('(max-width:599px)');
+  var cur = nav.querySelector('.samples-nav__cur');
+  var bar = nav.querySelector('.samples-nav__bar i');
+  var prev = nav.querySelector('[data-dir="-1"]');
+  var next = nav.querySelector('[data-dir="1"]');
+  nav.querySelector('.samples-nav__total').textContent = n;
+  nav.hidden = false;
+  var reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+  function step() { return tiles.length > 1 ? tiles[1].offsetLeft - tiles[0].offsetLeft : row.clientWidth; }
+  function update() {
+    var max = row.scrollWidth - row.clientWidth;
+    var i = Math.min(n - 1, Math.round(row.scrollLeft / step()));
+    if (row.scrollLeft >= max - 4) i = n - 1;
+    cur.textContent = i + 1;
+    bar.style.setProperty('--w', (100 / n) + '%');
+    bar.style.setProperty('--x', (i * 100) + '%');
+    prev.disabled = row.scrollLeft <= 4;
+    next.disabled = row.scrollLeft >= max - 4;
+    row.classList.toggle('is-end', row.scrollLeft >= max - 4);
+  }
+  var raf;
+  row.addEventListener('scroll', function () { cancelAnimationFrame(raf); raf = requestAnimationFrame(update); }, { passive: true });
+  addEventListener('resize', update);
+  [prev, next].forEach(function (b) {
+    b.addEventListener('click', function () {
+      row.scrollBy({ left: step() * Number(b.dataset.dir), behavior: reduce ? 'auto' : 'smooth' });
+    });
+  });
+  update();
+
+  // 一度だけ、右へ少しずらして戻す（横に動くことを目で見せる）
+  if (reduce || !('IntersectionObserver' in window)) return;
+  var io = new IntersectionObserver(function (es) {
+    if (!es[0].isIntersecting || !sp.matches || row.scrollLeft > 4) return;
+    io.disconnect();
+    setTimeout(function () {
+      if (row.scrollLeft > 4) return;   // もう自分で動かしていたら何もしない
+      row.style.scrollSnapType = 'none';
+      row.scrollTo({ left: 64, behavior: 'smooth' });
+      setTimeout(function () {
+        row.scrollTo({ left: 0, behavior: 'smooth' });
+        setTimeout(function () { row.style.scrollSnapType = ''; }, 500);
+      }, 550);
+    }, 400);
+  }, { threshold: 0.6 });
+  io.observe(row);
+})();
