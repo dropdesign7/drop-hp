@@ -563,3 +563,18 @@ ul,ol,dl,dd{margin:0;padding:0;list-style:none}
   #skills .tiles.samples.is-end{-webkit-mask-image:none;mask-image:none}
 }
 @media (prefers-reduced-motion:reduce){ .samples-nav__bar i{transition:none} }
+
+/* ---------- DESIGN PARTNER の入口（2026-12-15 追加） ----------
+   トップの SERVICE と WORKS のあいだ。面をミストグレーに変えて「企業向けの別の話」と分かるように。
+   スマホでもメニューに出す（.nav__pt）。ほかのメニュー項目はスマホでは隠れたまま */
+.sec.sec--band{background:var(--c-sub2);padding-block:var(--sp-block)}
+.sec + .sec--band::before,.sec--band + .sec::before{content:none}
+.sec--band + .sec{padding-top:var(--sp-block)}
+.band__who{font-size:14px;font-weight:700;letter-spacing:.06em;color:var(--c-main-deep);margin-bottom:12px}
+.band__price{margin-top:var(--sp-lg);display:flex;flex-wrap:wrap;gap:16px 48px}
+.band__price dt{font-size:13px;font-weight:600;letter-spacing:.06em;color:var(--c-muted)}
+.band__price dd{margin:4px 0 0;font-family:var(--ff-display);font-weight:700;font-size:clamp(28px,3vw,36px);line-height:1.1;letter-spacing:-.02em}
+.band__price dd small{margin-left:.2em;font-family:var(--ff-base);font-size:13px;font-weight:500;letter-spacing:.02em}
+.band__more{margin-top:var(--sp-lg)}
+.nav .nav__sec.nav__pt{display:inline;white-space:nowrap}
+@media (max-width:767px){.nav .nav__pt{font-size:11px;letter-spacing:.06em}}
