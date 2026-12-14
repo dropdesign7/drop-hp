@@ -217,6 +217,11 @@ ul,ol,dl,dd{margin:0;padding:0;list-style:none}
 .sub-alt{margin-top:12px;font-size:14px;line-height:1.8}
 .sub-alt a{font-weight:700;text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:1px}
 .sub-alt a::after{content:" ↗";font-weight:500}
+/* 無料メールの静かな受け口（2026-12-15）。申し込みボタンの下に、罫線1本で区切って置く */
+.sub-quiet{margin-top:var(--sp-xl);padding-top:var(--sp-md);border-top:1px solid var(--c-hairline);max-width:482px}
+.sub-quiet__lead{font-size:16px;font-weight:700;line-height:1.6}
+.sub-quiet__body{margin-top:4px;font-size:14px;line-height:1.9}
+.sub-quiet .sub-alt{margin-top:10px}
 /* サンプルを見終わったところの、無料診断への案内（2026-11-24 シモンさんの助言） */
 .ask{max-width:560px;padding:24px 26px;background:var(--c-sub2);margin-bottom:var(--sp-xl)}
 .ask__lead{font-size:clamp(17px,1.6vw,19px);font-weight:700;line-height:1.6}
