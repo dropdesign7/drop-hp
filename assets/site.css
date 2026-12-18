@@ -27,6 +27,7 @@ ul,ol,dl,dd{margin:0;padding:0;list-style:none}
 :focus-visible{outline:2px solid var(--c-main);outline-offset:4px;border-radius:4px}
 
 
+:root{--c-muted:#5F6770}   /* 2026-12-19 アクセシビリティ：補足文字を少し濃く（#6E7781 はミストグレーの面で 4.23:1。#5F6770 で 5.33:1） */
 .skip{position:absolute;left:var(--gutter);top:-80px;background:var(--c-accent);color:var(--c-sub);padding:8px 16px;z-index:10;text-decoration:none}
 .skip:focus{top:8px}
 
@@ -60,7 +61,7 @@ ul,ol,dl,dd{margin:0;padding:0;list-style:none}
 .btn:hover::after{transform:translateX(4px)}
 .btn:active{transform:translateY(0)}
 /* ボタンはブランドのメイン色（ドロップティール）。文字はインクブラック（白はコントラスト不足のため使わない） */
-.btn--cta{background:var(--c-main);color:#fff}   /* 緑のボタンの文字は白抜きで統一（2026-11-24 コウノさん指定。前は --c-on-main の濃い色） */
+.btn--cta{background:#279686;color:#fff}   /* 2026-12-19 アクセシビリティ：白文字が読める濃さまで、ティールをほんの少しだけ深くした（#2BA795 だと 2.97:1 で基準の3:1に届かない。#279686 で 3.63:1） */   /* 緑のボタンの文字は白抜きで統一（2026-11-24 コウノさん指定。前は --c-on-main の濃い色） */
 .btn--cta:active{background:var(--c-main-deep);color:var(--c-sub)}
 .btn-note{margin-top:14px;font-size:13px;line-height:1.8}
 

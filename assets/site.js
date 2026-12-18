@@ -161,17 +161,25 @@ const compare = (() => {
     // スマホ・タブレットは横長の動画の一部しか見えないので、歩くキャラクターを追って見る位置をずらす
     st.setProperty('--ox', sp.matches ? `${lerp(53, 88, walk)}%` : tab.matches ? `${lerp(56, 86, walk)}%` : '50%');
     lab.classList.toggle('is-open', open > 0.5);
-    lab.inert = open < 0.5;
-    main.inert = text < 0.5;
+    textShown = text >= 0.5;
     // ラボに入ったあとは、スクロールに合わせてつまみが左右に一往復する（自分で触ったら止める）
     if (compare && !compare.touched()) compare.set(50 + 34 * Math.sin(seg(p, 0.76, 0.97) * Math.PI * 2));
   };
   const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+  // 2026-12-19 アクセシビリティ：前は見えていない側を inert にしていたので、Tab キーでは見比べに入れなかった。
+  // いまはどちらも操作できるままにして、キーボードで中へ入ったら、その場面が見える位置までスクロールする
+  let textShown = true;
+  const jumpTo = (p) => {
+    const total = journey.offsetHeight - innerHeight;
+    scrollTo({ top: journey.getBoundingClientRect().top + scrollY + total * p, behavior: 'instant' });
+  };
+  lab.addEventListener('focusin', () => { if (root.classList.contains('has-journey') && !lab.classList.contains('is-open')) jumpTo(0.8); });
+  main.addEventListener('focusin', () => { if (root.classList.contains('has-journey') && !textShown) jumpTo(0); });
   const fits = () => {
     root.classList.add('has-journey');
     const ok = main.scrollHeight <= hero.clientHeight + 1 && main.getBoundingClientRect().bottom <= innerHeight + 1;
     root.classList.toggle('has-journey', ok);
-    if (!ok) { main.inert = false; lab.inert = false; ['--text', '--veil', '--lab', '--ox'].forEach((k) => journey.style.removeProperty(k)); }
+    if (!ok) { ['--text', '--veil', '--lab', '--ox'].forEach((k) => journey.style.removeProperty(k)); }
     return ok;
   };
   addEventListener('scroll', () => { if (root.classList.contains('has-journey')) onScroll(); }, { passive: true });
