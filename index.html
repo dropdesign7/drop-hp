@@ -30,7 +30,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/tokens.css">
-<link rel="stylesheet" href="assets/site.css?v=1219a">
+<link rel="stylesheet" href="assets/site.css?v=1221b">
 <script type="text/javascript">
     (function(c,l,a,r,i,t,y){
         if(!/(^|\.)drop-graph\.jp$/.test(l.location.hostname))return;try{if(/[?&]noclarity\b/.test(l.location.search))localStorage.setItem("noClarity","1");if(localStorage.getItem("noClarity"))return}catch(e){}
@@ -84,7 +84,7 @@
         </div>
         <p class="btn-note hero__reply">最初にどこを直すかを、診断書に。先着10名・無料。</p>
         <p class="btn-note">申し込みフォームが開きます。入力は1分ほどです。</p>
-        <p class="hero__skip"><a href="#works">実績を先に見る</a></p>
+        <p class="hero__skip"><a href="#seisaku">LP・HPの制作ご相談はこちら</a><span class="hero__sep" aria-hidden="true">／</span><a href="#works">実績を先に見る</a></p>
       </div>
     </div>
     </div>
@@ -119,6 +119,15 @@
    </div>
   </section>
  </div>
+</div>
+
+<!-- 2026-12-21 導線改善（Duetの導線チェック 4）：本物の取引先を、ファーストビューのすぐ下に。会社が発注を決めるときの安心材料。名前は下の CLIENTS と同じものだけ -->
+<div class="trust">
+  <div class="wrap trust__in">
+    <p class="trust__label">これまでのお取引先</p>
+    <p class="trust__names"><span class="nb">NEC</span>／<span class="nb">Asahi</span>／<span class="nb">U-NEXT</span>／<span class="nb">DHC</span>／<span class="nb">スターティアホールディングス</span>／<span class="nb">サイクラーズグループ</span>／<span class="nb">三重県東員町</span> <span class="trust__etc">ほか</span></p>
+    <a class="trust__more" href="#works">実績を見る</a>
+  </div>
 </div>
 
 <section class="sec" id="about">
@@ -397,7 +406,8 @@
     <div class="g-main ask">
       <p class="ask__lead"><span class="nb">「うちだったら、どうだろう？」</span><span class="nb">と思ったら。</span></p>
       <p class="ask__body"><span class="nb">いまのホームページのトップページを見て、</span><br><span class="nb">最初にどこを直すかを診断書にします。</span><br>先着10名まで無料です。</p>
-      <a class="btn btn--cta" href="#letters">無料診断の案内を見る</a>
+      <a class="btn btn--cta" data-entry-link href="https://docs.google.com/forms/d/e/1FAIpQLSd5jTdGsQCVGsIzxjTKCxE8dAVpzDe3yh8nnBhHdBsr1Tlrxg/viewform" target="_blank" rel="noopener">無料診断を申し込む</a>
+      <p class="btn-note">申し込みフォームが開きます。入力は1分ほどです。</p>
     </div>
   </div>
 </section>
@@ -415,7 +425,7 @@
           <div class="flow__fig"><img src="assets/sv-03-3d.webp" width="800" height="800" alt="虫めがねで紙を確かめる Drop. と、何かに気づいたこむぎ" loading="lazy"></div>
           <div class="flow__txt">
             <h3>見立てる</h3>
-            <p>いまのホームページやチラシを見て、どこで素通りされているかを出します。<span class="nb">診断は3日ほど。</span></p>
+            <p>いまのホームページやチラシを見て、どこで素通りされているかを出します。<span class="nb">診断書は、お申し込みから1週間以内に。</span></p>
           </div>
         </li>
         <li class="flow__step">
@@ -444,7 +454,14 @@
       <dl class="rows rows--plus">
         <div><dt>プラスアルファ</dt><dd>紙のデザインも、あわせて頼めます。会社案内・パンフレット・ロゴ・書籍の装丁。Webと紙で、見た目をそろえたいときに。</dd></div>
       </dl>
-      <p class="body after-rows">ご相談は、無料診断のフォームの「いちばん気になっていること」にどうぞ。Drop. が直接お返事します。</p>
+      <!-- 2026-12-21 制作相談の入口（コウノさん指定）。無料診断はURL必須なので、サイトがない会社・紙を頼みたい会社はこちら。
+           行き先は data-seisaku-link の付いた a。フォームができたら deliverables/set-seisaku-url.sh で差し替える -->
+      <div class="after-rows"><div class="ask ask--seisaku" id="seisaku">
+        <p class="ask__lead">LP・HPの制作ご相談はこちら</p>
+        <p class="ask__body"><span class="nb">サイトがまだなくても大丈夫です。</span><span class="nb">チラシや会社案内のご相談も、</span><span class="nb">こちらからどうぞ。</span><br><span class="nb">Drop. が直接お返事します。</span></p>
+        <a class="btn btn--cta" data-seisaku-link href="https://docs.google.com/forms/d/e/1FAIpQLSd-yCBjmhLv8oJrIhrouVcOguzn50R9dz0DtuLjqTyk9rsTUA/viewform" target="_blank" rel="noopener">制作を相談する</a>
+        <p class="btn-note" data-seisaku-note>Googleフォームが開きます。Googleへのログインはいりません。</p>
+      </div></div>
     </div>
   </div>
 </section>
@@ -607,6 +624,13 @@
   </div>
 </footer>
 
-<script src="assets/site.js?v=1219a" defer></script>
+<!-- 2026-12-21 導線改善（Duetの導線チェック 2）：スクロール中も申し込みボタンを見せる追従バー。同日、コウノさん指定で無料診断→制作相談に切り替え。
+     ラボを抜けたら出て、申し込み欄（LETTERS）と足もとでは引っ込む（同じボタンが2つ並ばないように）。動きは site.js -->
+<div class="fbar" id="fbar">
+  <p class="fbar__txt">LP・HPの制作</p>
+  <a class="btn btn--cta" data-seisaku-link href="https://docs.google.com/forms/d/e/1FAIpQLSd-yCBjmhLv8oJrIhrouVcOguzn50R9dz0DtuLjqTyk9rsTUA/viewform" target="_blank" rel="noopener">ご相談はこちら</a>
+</div>
+
+<script src="assets/site.js?v=1221b" defer></script>
 </body>
 </html>

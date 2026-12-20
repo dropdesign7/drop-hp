@@ -297,3 +297,24 @@ const compare = (() => {
   }, { threshold: 0.6 });
   io.observe(row);
 })();
+
+// 2026-12-21 導線改善：追従の申し込みバー（制作相談）。ラボ（最初の画面）を抜けたら出して、
+// 申し込み欄（#letters）が見えてきたら引っ込める。トップページにだけある
+(() => {
+  const bar = document.getElementById('fbar');
+  const start = document.getElementById('about');
+  const end = document.getElementById('letters');
+  const box = document.getElementById('seisaku');   // 制作相談の欄が見えている間も引っ込める（同じボタンを2つ並べない）
+  if (!bar || !start || !end) return;
+  let ticking = false;
+  const update = () => {
+    ticking = false;
+    const h = innerHeight;
+    let on = start.getBoundingClientRect().top < h * 0.6 && end.getBoundingClientRect().top > h * 0.85;
+    if (on && box) { const r = box.getBoundingClientRect(); if (r.top < h && r.bottom > 0) on = false; }
+    bar.classList.toggle('is-on', on);
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener('resize', update);
+  update();
+})();
